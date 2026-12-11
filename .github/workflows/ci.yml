@@ -1,0 +1,77 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    env:
+      # Optional repository secret. When present, the opt-in live smoke test runs as part of
+      # pytest; otherwise it is skipped. (Secrets are not exposed to fork PRs.)
+      BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+    strategy:
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: uv sync --python ${{ matrix.python }}
+      - run: npm ci
+      - run: make build
+      - name: Lint and type-check
+        run: |
+          uv run ruff check python tests
+          uv run ruff format --check python tests
+          uv run mypy python tests
+      - name: Test (unit, stdio end-to-end, cross-language)
+        run: uv run pytest -q
+      - name: Conformance
+        run: make conformance
+
+  typescript:
+    runs-on: ubuntu-latest
+    env:
+      BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+    strategy:
+      matrix:
+        node: ["22", "24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Lint and type-check
+        run: |
+          npx eslint typescript
+          npm run build --workspaces
+          npx tsc -p typescript/client/tsconfig.json
+          npx tsc -p typescript/mcp/tsconfig.json
+      - name: Test (unit and stdio end-to-end)
+        run: npm test --workspaces
+      - name: Conformance
+        run: npx vitest run --root typescript/client test/conformance.test.ts
+
+  codegen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: uv sync
+      - run: make codegen-check
