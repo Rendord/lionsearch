@@ -25,15 +25,15 @@ store every result and an audit log in SQLite.
               ▼                                       ▼
    python/client  (lionsearch)           typescript/client  (@rendord/lionsearch)
    Brave JSON ─► lionsearch.v1 proto     Brave JSON ─► lionsearch.v1 proto
-              ▲            ▲                          ▲            ▲
-              │            └──── proto/ (source of truth) ─────────┘
-              │                 conformance/ (shared fixtures, both must pass)
-              │
+              ▲                                       ▲             
+              │                                       │
+              │                                       │
+              │                                       │
    python/mcp  (lionsearch-mcp)          typescript/mcp  (@rendord/lionsearch-mcp)
    6 MCP tools · stdio · stats           6 MCP tools · stdio · stats
               │                                       │
               └────────────► schema/sqlite.sql ◄──────┘
-                          one SQLite file, readable by either
+                                  ▲
                                   │
                        MCP client (Pi, Claude Code, …)
 ```
@@ -211,8 +211,7 @@ Options: `-s SERVICE` / `-a ACCOUNT` (or `LIONSEARCH_KEYCHAIN_SERVICE` / `LIONSE
 | `LIONSEARCH_DB_PATH` | SQLite file. Default: the platform user-data dir (`~/Library/Application Support/lionsearch/`, `$XDG_DATA_HOME` or `~/.local/share/lionsearch/`, `%LOCALAPPDATA%\lionsearch\`). |
 | `LIONSEARCH_LOG_LEVEL` | `debug`, `info` (default), `warn`, `error`. Logs are JSON lines on stderr. |
 
-For development, a `.env` in the working directory is loaded (the real environment wins). Copy
-`.env.example` to `.env`; `.env` is gitignored.
+For development, a `.env` in the working directory is loaded. Copy `.env.example` to `.env`; `.env` is gitignored.
 
 ## Tools
 
@@ -283,13 +282,11 @@ Tests never call the live Brave API. Each client has one opt-in live smoke test 
 unless `BRAVE_SEARCH_API_KEY` is set (`uv run pytest python/client/client_tests/test_live.py`,
 `npx vitest run --root typescript/client`).
 
-Design decisions and deviations from the original brief are in [docs/decisions.md](docs/decisions.md).
+Design decisions are in [docs/decisions.md](docs/decisions.md).
 
 ## Acknowledgements
 
-The TypeScript server's shape follows common MCP starter layouts; the
-MCP-Server-Starter by Seth Rose (MIT) was a
-reference for stdio/stderr and shutdown conventions.
+MCP-Server-Starter by Seth Rose (MIT) was a reference for stdio/stderr and shutdown conventions.
 
 ## License
 

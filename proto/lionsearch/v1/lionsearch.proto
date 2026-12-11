@@ -1,10 +1,4 @@
 // lionsearch internal data model.
-//
-// This schema is the single source of truth for the types that the Python and
-// TypeScript clients expose. Brave's JSON is mapped into these messages at the
-// client boundary (an anti-corruption layer); nothing downstream sees raw
-// Brave payloads.
-//
 // Conventions that keep both languages byte-for-byte comparable:
 //   * No floating point and no 64-bit integers (proto3 JSON renders int64 as a
 //     string, which differs between runtimes' ergonomics).
