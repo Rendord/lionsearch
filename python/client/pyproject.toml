@@ -1,0 +1,27 @@
+[project]
+name = "lionsearch"
+version = "0.1.0"
+description = "Typed Brave Search client (web, news, fetch-to-text) mapping responses into a protobuf schema."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "rendord" }]
+requires-python = ">=3.10"
+keywords = ["brave", "search", "protobuf", "mcp"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Typing :: Typed",
+  "Operating System :: OS Independent",
+]
+dependencies = ["httpx[socks]>=0.27", "protobuf>=6.31,<8"]
+
+[project.urls]
+Homepage = "https://github.com/rendord/lionsearch"
+Source = "https://github.com/rendord/lionsearch"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lionsearch"]
