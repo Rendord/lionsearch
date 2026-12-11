@@ -1,0 +1,7 @@
+{
+  "query": {"original": "Zürich Börse"},
+  "results": [
+    {"title": "Börse Zürich: SMI schliesst höher", "url": "https://nzz.example/börse", "description": "Der SMI legte um 1,2&nbsp;Prozent zu.", "age": "1 day ago"},
+    {"url": "https://x.example/", "breaking": "yes", "source": ""}
+  ]
+}

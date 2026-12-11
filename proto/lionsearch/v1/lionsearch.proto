@@ -1,0 +1,73 @@
+// lionsearch internal data model.
+//
+// This schema is the single source of truth for the types that the Python and
+// TypeScript clients expose. Brave's JSON is mapped into these messages at the
+// client boundary (an anti-corruption layer); nothing downstream sees raw
+// Brave payloads.
+//
+// Conventions that keep both languages byte-for-byte comparable:
+//   * No floating point and no 64-bit integers (proto3 JSON renders int64 as a
+//     string, which differs between runtimes' ergonomics).
+//   * `optional` is used where "absent" must be distinguishable from "empty".
+//   * Canonical JSON is the proto3 JSON mapping with lowerCamelCase names.
+syntax = "proto3";
+
+package lionsearch.v1;
+
+enum SearchKind {
+  SEARCH_KIND_UNSPECIFIED = 0;
+  SEARCH_KIND_WEB = 1;
+  SEARCH_KIND_NEWS = 2;
+}
+
+// One hit, shared by web and news search. Fields that only exist for one kind
+// are simply left unset for the other.
+message SearchResult {
+  string title = 1;
+  string url = 2;
+  // Snippet with markup removed.
+  string snippet = 3;
+  // Human readable age as given by Brave, e.g. "3 days ago".
+  optional string age = 4;
+  // ISO-8601 publication timestamp when Brave provides one.
+  optional string page_age = 5;
+  optional string hostname = 6;
+  optional string language = 7;
+  // Additional excerpts (web search only).
+  repeated string extra_snippets = 8;
+  optional string thumbnail_url = 9;
+  // Publisher name (news search only).
+  optional string source = 10;
+  optional bool breaking = 11;
+}
+
+message SearchResponse {
+  SearchKind kind = 1;
+  string query = 2;
+  // Set when Brave rewrote the query (spell-correction).
+  optional string altered_query = 3;
+  bool more_results_available = 4;
+  repeated SearchResult results = 5;
+}
+
+// Plain-text rendition of a fetched page.
+message FetchResult {
+  string url = 1;
+  string final_url = 2;
+  int32 status = 3;
+  string content_type = 4;
+  optional string title = 5;
+  string text = 6;
+  // True when `text` was cut at max_chars.
+  bool truncated = 7;
+  // Length of the extracted text before truncation, in characters.
+  int32 original_length = 8;
+}
+
+// Brave's rate limit headers, kept verbatim ("1, 15000" style lists).
+message RateLimit {
+  optional string limit = 1;
+  optional string remaining = 2;
+  optional string reset = 3;
+  optional string policy = 4;
+}

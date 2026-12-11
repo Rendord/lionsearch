@@ -1,0 +1,56 @@
+# Workspace root for the Python packages. Not published.
+[project]
+name = "lionsearch-workspace"
+version = "0.0.0"
+requires-python = ">=3.10"
+dependencies = ["lionsearch", "lionsearch-mcp"]
+
+[dependency-groups]
+dev = [
+  "grpcio-tools>=1.75,<1.76",
+  "mypy>=1.13",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "ruff>=0.8",
+  "types-protobuf>=5.28",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["python/client", "python/mcp"]
+
+[tool.uv.sources]
+lionsearch = { workspace = true }
+lionsearch-mcp = { workspace = true }
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["**/v1/*_pb2.py", "**/v1/*_pb2.pyi", "**/_schema.py", "**/_tools.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "ASYNC", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/*_tests/**" = ["S", "RUF012"]
+"tests/**" = ["S", "RUF012", "ASYNC221"]
+"**/stats.py" = ["S608"]
+"**/db.py" = ["E501"]
+"**/test_stdio.py" = ["SIM117"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+exclude = ["_pb2\\.pyi?$"]
+[[tool.mypy.overrides]]
+module = "lionsearch.v1.*"
+ignore_errors = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["python/client/client_tests", "python/mcp/mcp_tests", "tests"]
+markers = ["live: calls the real Brave API; needs BRAVE_SEARCH_API_KEY"]

@@ -1,0 +1,1 @@
+{"kind":"SEARCH_KIND_WEB","query":"bare minimum","results":[{"title":"Only required","url":"https://a.example/"},{"url":"https://b.example/no-title"},{"title":"Wrong types","url":"https://c.example/"}]}

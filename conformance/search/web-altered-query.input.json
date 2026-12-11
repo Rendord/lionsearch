@@ -1,0 +1,4 @@
+{
+  "query": {"original": "pyhton asyncio", "altered": "python asyncio", "spellcheck_off": false, "more_results_available": false},
+  "web": {"results": [{"title": "asyncio — Asynchronous I/O", "url": "https://docs.python.org/3/library/asyncio.html", "description": "asyncio is a library to write <strong>concurrent</strong> code."}]}
+}

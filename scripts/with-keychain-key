@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Read the Brave API key from the macOS Keychain, export it as BRAVE_SEARCH_API_KEY,
+# and exec the given command. The key never touches a config file.
+#
+#   scripts/with-keychain-key [-s SERVICE] [-a ACCOUNT] -- COMMAND [ARGS...]
+#
+# One-time setup (prompts for the key without echoing it):
+#   security add-generic-password -s lionsearch-brave-api-key -a "$USER" -w
+set -euo pipefail
+
+service="${LIONSEARCH_KEYCHAIN_SERVICE:-lionsearch-brave-api-key}"
+account="${LIONSEARCH_KEYCHAIN_ACCOUNT:-$USER}"
+
+while getopts ":s:a:h" opt; do
+  case "$opt" in
+    s) service="$OPTARG" ;;
+    a) account="$OPTARG" ;;
+    h) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "with-keychain-key: unknown option -$OPTARG" >&2; exit 64 ;;
+  esac
+done
+shift $((OPTIND - 1))
+[ "${1:-}" = "--" ] && shift
+if [ $# -eq 0 ]; then
+  echo "usage: with-keychain-key [-s SERVICE] [-a ACCOUNT] -- COMMAND [ARGS...]" >&2
+  exit 64
+fi
+
+if ! command -v security >/dev/null 2>&1; then
+  echo "with-keychain-key: the 'security' tool is macOS-only; set BRAVE_SEARCH_API_KEY directly instead" >&2
+  exit 69
+fi
+if ! key="$(security find-generic-password -s "$service" -a "$account" -w 2>/dev/null)" || [ -z "$key" ]; then
+  echo "with-keychain-key: no Keychain item (service '$service', account '$account'). Create it with:" >&2
+  echo "  security add-generic-password -s $service -a \"$account\" -w" >&2
+  exit 1
+fi
+export BRAVE_SEARCH_API_KEY="$key"
+exec "$@"

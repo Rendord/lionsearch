@@ -1,0 +1,12 @@
+{
+  "query": {"original": "bare minimum"},
+  "web": {
+    "results": [
+      {"title": "Only required", "url": "https://a.example/"},
+      {"url": "https://b.example/no-title", "description": ""},
+      {"title": "No url so dropped", "description": "should not appear"},
+      {"title": "Wrong types", "url": "https://c.example/", "description": 42, "age": null, "extra_snippets": "not a list", "meta_url": "nope", "thumbnail": []},
+      "not even an object"
+    ]
+  }
+}

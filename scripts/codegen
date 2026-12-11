@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Regenerate everything derived from proto/ and schema/.
+#   Python:     python/client/src/lionsearch/v1/*_pb2.py(i)
+#   TypeScript: typescript/client/src/gen/*_pb.ts
+#   Embedded SQL schema modules for both servers.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# protoc is taken from the pinned grpcio-tools dev dependency so generated code does not depend
+# on whichever protoc happens to be installed (override with PROTOC=... if you must).
+if [ -n "${PROTOC:-}" ]; then
+  protoc_cmd=("$PROTOC")
+else
+  protoc_cmd=(uv run python -m grpc_tools.protoc)
+fi
+PY_OUT=python/client/src
+TS_OUT=typescript/client/src/gen
+
+mkdir -p "$PY_OUT" "$TS_OUT"
+"${protoc_cmd[@]}" -I proto --python_out="$PY_OUT" --pyi_out="$PY_OUT" proto/lionsearch/v1/lionsearch.proto
+touch "$PY_OUT/lionsearch/v1/__init__.py"
+
+PLUGIN="$PWD/node_modules/.bin/protoc-gen-es"
+if [ ! -x "$PLUGIN" ]; then
+  echo "protoc-gen-es not found; run 'npm install' first" >&2
+  exit 1
+fi
+"${protoc_cmd[@]}" -I proto --plugin=protoc-gen-es="$PLUGIN" \
+  --es_out="$TS_OUT" --es_opt=target=ts,import_extension=js \
+  proto/lionsearch/v1/lionsearch.proto
+
+python3 scripts/embed_schema.py

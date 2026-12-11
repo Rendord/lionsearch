@@ -1,0 +1,29 @@
+{
+  "type": "search",
+  "query": {"original": "rust ownership", "show_strict_warning": false, "more_results_available": true},
+  "web": {
+    "type": "search",
+    "results": [
+      {
+        "title": "Understanding <strong>Ownership</strong> - The Rust Book",
+        "url": "https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html",
+        "is_source_local": false,
+        "description": "<strong>Ownership</strong> is Rust&#x27;s most unique feature &amp; has deep implications.",
+        "page_age": "2024-05-02T10:00:00",
+        "profile": {"name": "Rust", "url": "https://doc.rust-lang.org"},
+        "language": "en",
+        "family_friendly": true,
+        "meta_url": {"scheme": "https", "netloc": "doc.rust-lang.org", "hostname": "doc.rust-lang.org", "path": "book"},
+        "thumbnail": {"src": "https://imgs.search.brave.com/abc", "original": "https://rust-lang.org/logo.png"},
+        "age": "May 2, 2024",
+        "extra_snippets": ["Each value in Rust has an <strong>owner</strong>.", "  There can only be one owner at a time.  "]
+      },
+      {
+        "title": "Ownership in Rust explained",
+        "url": "https://example.com/rust-ownership",
+        "description": "A short guide.",
+        "meta_url": {"hostname": "example.com"}
+      }
+    ]
+  }
+}

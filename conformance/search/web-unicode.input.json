@@ -1,0 +1,15 @@
+{
+  "query": {"original": "東京 ラーメン 🍜"},
+  "web": {
+    "results": [
+      {
+        "title": "東京のおすすめラーメン店 🍜 <b>人気</b>ランキング",
+        "url": "https://例え.jp/ラーメン?q=東京",
+        "description": "Caf&eacute; &#x1F35C; &#128540; Ünïcödé — “quotes” &lt;not a tag&gt; &amp;amp; &#0; &#xD800; &#x110000;",
+        "language": "ja",
+        "meta_url": {"hostname": "例え.jp"},
+        "extra_snippets": ["  \u00a0spaced\u00a0\u00a0out\t\ttext\n\nwith newlines ", "", "<i></i>"]
+      }
+    ]
+  }
+}
