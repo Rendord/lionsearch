@@ -49,7 +49,7 @@ jobs:
           name: dist
           path: dist/
       - uses: astral-sh/setup-uv@v5
-      - run: uv publish --trusted-publishing always dist/lionsearch-*
+      - run: uv publish --trusted-publishing always --check-url https://pypi.org/simple/ dist/lionsearch-*
 
   publish-mcp:
     needs: publish-client # the server depends on the client
@@ -63,4 +63,4 @@ jobs:
           name: dist
           path: dist/
       - uses: astral-sh/setup-uv@v5
-      - run: uv publish --trusted-publishing always dist/lionsearch_mcp-*
+      - run: uv publish --trusted-publishing always --check-url https://pypi.org/simple/ dist/lionsearch_mcp-*
