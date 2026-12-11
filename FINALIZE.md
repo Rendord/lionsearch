@@ -29,16 +29,23 @@ the repository root.
 
 `.github/workflows/publish-pypi.yml` publishes both packages from a GitHub release.
 
-1. On https://pypi.org/manage/account/publishing/ add a **pending publisher** for each project
-   (`lionsearch`, `lionsearch-mcp`): owner `Rendord`, repository `lionsearch`, workflow
-   `publish-pypi.yml`, environment `pypi`.
-2. In the GitHub repo create the environment `pypi` (Settings, Environments) and add yourself as a
-   required reviewer.
+1. On https://pypi.org/manage/account/publishing/ add a **pending publisher** for each project.
+   PyPI rejects two publishers with identical settings, so the environments differ:
+
+   | Project | Owner | Repository | Workflow | Environment |
+   |---|---|---|---|---|
+   | `lionsearch` | `Rendord` | `lionsearch` | `publish-pypi.yml` | `pypi` |
+   | `lionsearch-mcp` | `Rendord` | `lionsearch` | `publish-pypi.yml` | `pypi-mcp` |
+
+   If PyPI says a matching publisher is already registered for a different project name, an
+   earlier attempt is still listed under *Pending publishers*: delete it there, then re-add.
+2. In the GitHub repo create the environments `pypi` and `pypi-mcp` (Settings, Environments) and
+   add yourself as a required reviewer on both.
 3. Make sure the tag matches both `pyproject.toml` versions (`0.1.0`), then create the release:
    ```bash
    gh release create v0.1.0 --generate-notes
    ```
-   Approve the `pypi` environment when GitHub asks. The client is published first, then the server.
+   Approve `pypi` when GitHub asks, then `pypi-mcp`. The client is published first, then the server.
 4. Verify: `uvx --refresh lionsearch-mcp stats --db /tmp/none.sqlite` (errors about the missing
    database, which proves the binary starts).
 

@@ -3,7 +3,8 @@ name: publish-pypi
 # Publishes lionsearch and lionsearch-mcp to PyPI with trusted publishing (OIDC): no API token.
 # Trigger: publish a GitHub release whose tag matches the package version, e.g. v0.1.0.
 # One-time setup: a (pending) trusted publisher on PyPI for each project with
-#   owner Rendord, repository lionsearch, workflow publish-pypi.yml, environment pypi.
+#   owner Rendord, repository lionsearch, workflow publish-pypi.yml, and environment
+#   `pypi` (lionsearch) or `pypi-mcp` (lionsearch-mcp).
 
 on:
   release:
@@ -34,7 +35,9 @@ jobs:
           name: dist
           path: dist/
 
-  publish:
+  # PyPI refuses two trusted publishers with identical settings, so each project gets its own
+  # GitHub environment: `pypi` for lionsearch and `pypi-mcp` for lionsearch-mcp.
+  publish-client:
     needs: build
     runs-on: ubuntu-latest
     environment: pypi
@@ -46,6 +49,18 @@ jobs:
           name: dist
           path: dist/
       - uses: astral-sh/setup-uv@v5
-      # The client first: the server depends on it.
       - run: uv publish --trusted-publishing always dist/lionsearch-*
+
+  publish-mcp:
+    needs: publish-client # the server depends on the client
+    runs-on: ubuntu-latest
+    environment: pypi-mcp
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: astral-sh/setup-uv@v5
       - run: uv publish --trusted-publishing always dist/lionsearch_mcp-*
