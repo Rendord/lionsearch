@@ -20,7 +20,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rendord/lionsearch.git",
+    "url": "git+https://github.com/Rendord/lionsearch.git",
     "directory": "typescript/mcp"
   },
   "keywords": [

@@ -10,7 +10,7 @@
   "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
   "files": ["dist", "README.md", "LICENSE"],
   "engines": { "node": ">=22.13" },
-  "repository": { "type": "git", "url": "git+https://github.com/rendord/lionsearch.git", "directory": "typescript/client" },
+  "repository": { "type": "git", "url": "git+https://github.com/Rendord/lionsearch.git", "directory": "typescript/client" },
   "keywords": ["brave", "search", "protobuf", "mcp"],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

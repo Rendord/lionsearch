@@ -1,0 +1,57 @@
+name: publish-npm
+
+# Publishes @rendord/lionsearch and @rendord/lionsearch-mcp to npm with trusted publishing (OIDC):
+# no npm token. Trigger: publish a GitHub release whose tag matches the package versions.
+# One-time setup, per package on npmjs.com (Settings -> Trusted publisher -> GitHub Actions):
+#   owner Rendord, repository lionsearch, workflow publish-npm.yml, environment npm.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # required for trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # ships an npm new enough for trusted publishing
+          registry-url: https://registry.npmjs.org
+      - name: Tag must match both package versions
+        if: github.event_name == 'release'
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          for d in client mcp; do
+            v="$(node -p "require('./typescript/$d/package.json').version")"
+            [ "$v" = "$tag" ] || { echo "typescript/$d has version $v but the tag is $GITHUB_REF_NAME"; exit 1; }
+          done
+      - run: npm ci
+      - run: npm run build --workspaces
+      - run: npm test --workspaces
+      # The client first: the server depends on it. A version that is already on npm is skipped,
+      # so re-running (or releasing a version that was published by hand) is safe.
+      - name: Publish @rendord/lionsearch
+        run: |
+          v="$(node -p "require('./typescript/client/package.json').version")"
+          if npm view "@rendord/lionsearch@$v" version >/dev/null 2>&1; then
+            echo "@rendord/lionsearch@$v is already on npm, skipping"
+          else
+            npm publish --workspace typescript/client --access public
+          fi
+      - name: Publish @rendord/lionsearch-mcp
+        run: |
+          v="$(node -p "require('./typescript/mcp/package.json').version")"
+          if npm view "@rendord/lionsearch-mcp@$v" version >/dev/null 2>&1; then
+            echo "@rendord/lionsearch-mcp@$v is already on npm, skipping"
+          else
+            npm publish --workspace typescript/mcp --access public
+          fi

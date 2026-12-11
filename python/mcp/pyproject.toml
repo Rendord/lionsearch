@@ -19,8 +19,8 @@ dependencies = ["lionsearch>=0.1.0", "mcp>=1.20,<2"]
 lionsearch-mcp = "lionsearch_mcp.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/rendord/lionsearch"
-Source = "https://github.com/rendord/lionsearch"
+Homepage = "https://github.com/Rendord/lionsearch"
+Source = "https://github.com/Rendord/lionsearch"
 
 [build-system]
 requires = ["hatchling"]
