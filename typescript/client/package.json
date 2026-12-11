@@ -1,0 +1,23 @@
+{
+  "name": "@rendord/lionsearch",
+  "version": "0.1.0",
+  "description": "Typed Brave Search client (web, news, fetch-to-text) that maps responses into a protobuf schema.",
+  "license": "MIT",
+  "author": "rendord",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=22.13" },
+  "repository": { "type": "git", "url": "git+https://github.com/rendord/lionsearch.git", "directory": "typescript/client" },
+  "keywords": ["brave", "search", "protobuf", "mcp"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.2.0"
+  }
+}

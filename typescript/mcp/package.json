@@ -1,0 +1,43 @@
+{
+  "name": "@rendord/lionsearch-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Brave Search with a local SQLite store, audit log and stats.",
+  "license": "MIT",
+  "author": "rendord",
+  "type": "module",
+  "bin": {
+    "lionsearch-mcp": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rendord/lionsearch.git",
+    "directory": "typescript/mcp"
+  },
+  "keywords": [
+    "mcp",
+    "brave",
+    "search",
+    "sqlite"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.2.0",
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "@rendord/lionsearch": "^0.1.0",
+    "zod": "^3.25.0"
+  }
+}
