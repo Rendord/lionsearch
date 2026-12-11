@@ -1,0 +1,51 @@
+name: publish-pypi
+
+# Publishes lionsearch and lionsearch-mcp to PyPI with trusted publishing (OIDC): no API token.
+# Trigger: publish a GitHub release whose tag matches the package version, e.g. v0.1.0.
+# One-time setup: a (pending) trusted publisher on PyPI for each project with
+#   owner Rendord, repository lionsearch, workflow publish-pypi.yml, environment pypi.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Tag must match both package versions
+        if: github.event_name == 'release'
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          for f in python/client/pyproject.toml python/mcp/pyproject.toml; do
+            v="$(sed -n 's/^version = "\(.*\)"/\1/p' "$f" | head -1)"
+            [ "$v" = "$tag" ] || { echo "$f has version $v but the tag is $GITHUB_REF_NAME"; exit 1; }
+          done
+      - run: uv build --package lionsearch --out-dir dist
+      - run: uv build --package lionsearch-mcp --out-dir dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write # required for trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: astral-sh/setup-uv@v5
+      # The client first: the server depends on it.
+      - run: uv publish --trusted-publishing always dist/lionsearch-*
+      - run: uv publish --trusted-publishing always dist/lionsearch_mcp-*
