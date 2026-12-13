@@ -3,7 +3,7 @@
 Responses are mapped into the ``lionsearch.v1`` protobuf messages.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from lionsearch.canonical import from_canonical_json, to_canonical_json, to_dict
 from lionsearch.client import LionSearch, ResponseMeta, Result
