@@ -18,8 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
       - name: Tag must match both package versions
         if: github.event_name == 'release'
         run: |
@@ -30,7 +30,7 @@ jobs:
           done
       - run: uv build --package lionsearch --out-dir dist
       - run: uv build --package lionsearch-mcp --out-dir dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
@@ -44,11 +44,11 @@ jobs:
     permissions:
       id-token: write # required for trusted publishing
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: dist
           path: dist/
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v10
       - run: uv publish --trusted-publishing always --check-url https://pypi.org/simple/ dist/lionsearch-*
 
   publish-mcp:
@@ -58,9 +58,9 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: dist
           path: dist/
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v10
       - run: uv publish --trusted-publishing always --check-url https://pypi.org/simple/ dist/lionsearch_mcp-*
