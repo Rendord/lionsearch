@@ -8,7 +8,7 @@ import { mapNews, mapWeb } from "./mapping.js";
 import { NetGuard } from "./netguard.js";
 import { Redactor } from "./redact.js";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 export const DEFAULT_BASE_URL = "https://api.search.brave.com/res/v1";
 export const ENV_API_KEY = "BRAVE_SEARCH_API_KEY";
 const MAX_QUERY_CHARS = 400;
